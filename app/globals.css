@@ -1,0 +1,223 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+/* ─── Ghif Soluciones Brand Colors ──────────────────────────────────────────
+   Primary accent : Neon lime  #A3FF00
+   Background     : Deep navy  #0A192F
+   Surface        : #0D2137 / #112240
+   Border         : #1D3557 / rgba lime borders
+   Text primary   : #FFFFFF
+   Text secondary : #94A3B8
+────────────────────────────────────────────────────────────────────────────── */
+
+:root {
+  /* Dark-first: always dark */
+  --background:          #080F1A;
+  --surface:             #0D1B2E;
+  --surface-elevated:    #112240;
+  --foreground:          #F0F4FF;
+  --foreground-muted:    #8899BB;
+
+  /* Brand accent */
+  --lime:                #A3FF00;
+  --lime-dim:            #7ACC00;
+  --lime-glow:           rgba(163, 255, 0, 0.15);
+  --lime-glow-sm:        rgba(163, 255, 0, 0.06);
+
+  /* Card / borders */
+  --card:                #0D1B2E;
+  --card-elevated:       #112240;
+  --border:              #1C3058;
+  --border-hover:        rgba(163, 255, 0, 0.35);
+
+  /* UI tokens → Tailwind variables */
+  --color-background:    var(--background);
+  --color-foreground:    var(--foreground);
+  --color-card:          var(--card);
+  --color-card-foreground: var(--foreground);
+  --color-popover:       var(--surface-elevated);
+  --color-popover-foreground: var(--foreground);
+  --color-primary:       var(--lime);
+  --color-primary-foreground: #080F1A;
+  --color-secondary:     var(--surface-elevated);
+  --color-secondary-foreground: var(--foreground);
+  --color-muted:         var(--surface);
+  --color-muted-foreground: var(--foreground-muted);
+  --color-accent:        var(--lime-glow);
+  --color-accent-foreground: var(--lime);
+  --color-destructive:   oklch(0.577 0.245 27.325);
+  --color-destructive-foreground: #fff;
+  --color-border:        var(--border);
+  --color-input:         var(--surface-elevated);
+  --color-ring:          var(--lime);
+
+  /* Radius */
+  --radius: 0.75rem;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.625rem;
+  --radius-lg: var(--radius);
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
+
+  /* sidebar */
+  --color-sidebar:          var(--surface);
+  --color-sidebar-foreground: var(--foreground);
+  --color-sidebar-primary:  var(--lime);
+  --color-sidebar-primary-foreground: #080F1A;
+  --color-sidebar-accent:   var(--surface-elevated);
+  --color-sidebar-accent-foreground: var(--foreground);
+  --color-sidebar-border:   var(--border);
+  --color-sidebar-ring:     var(--lime);
+}
+
+/* ─── Typography ─────────────────────────────────────────────────────────── */
+@theme inline {
+  --font-sans: 'Inter', 'Inter Fallback', system-ui, sans-serif;
+  --font-mono: 'Geist Mono', 'Geist Mono Fallback', monospace;
+}
+
+/* ─── Base Reset ─────────────────────────────────────────────────────────── */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  * {
+    border-color: var(--border);
+    outline-color: color-mix(in oklch, var(--lime) 50%, transparent);
+    box-sizing: border-box;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--background); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--lime-dim); }
+
+  /* Selection */
+  ::selection {
+    background: rgba(163, 255, 0, 0.3);
+    color: #fff;
+  }
+}
+
+/* ─── Utility Animations ─────────────────────────────────────────────────── */
+@layer utilities {
+  .animate-fade-in {
+    animation: fadeIn 0.6s ease-out both;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.7s cubic-bezier(0.16,1,0.3,1) both;
+  }
+
+  .animate-glow-pulse {
+    animation: glowPulse 3s ease-in-out infinite;
+  }
+
+  .lime-text-glow {
+    text-shadow: 0 0 30px rgba(163,255,0,0.45), 0 0 60px rgba(163,255,0,0.2);
+  }
+
+  .card-glass {
+    background: rgba(13, 27, 46, 0.7);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(28, 48, 88, 0.8);
+  }
+
+  .card-glass-hover:hover {
+    border-color: rgba(163, 255, 0, 0.3);
+    box-shadow: 0 0 0 1px rgba(163,255,0,0.1), 0 20px 60px rgba(0,0,0,0.4);
+  }
+
+  .btn-primary {
+    background: var(--lime);
+    color: #080F1A;
+    font-weight: 700;
+    border-radius: var(--radius-xl);
+    transition: all 0.2s ease;
+    box-shadow: 0 0 20px rgba(163,255,0,0.25);
+  }
+
+  .btn-primary:hover {
+    background: #B8FF26;
+    box-shadow: 0 0 35px rgba(163,255,0,0.45), 0 8px 25px rgba(0,0,0,0.3);
+    transform: translateY(-2px);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--foreground);
+    font-weight: 700;
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--border);
+    transition: all 0.2s ease;
+  }
+
+  .btn-outline:hover {
+    border-color: rgba(163,255,0,0.4);
+    color: var(--lime);
+    background: rgba(163,255,0,0.05);
+    transform: translateY(-2px);
+  }
+
+  .section-divider {
+    border: none;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--border), transparent);
+  }
+
+  .tag-badge {
+    background: rgba(163,255,0,0.12);
+    color: var(--lime);
+    border: 1px solid rgba(163,255,0,0.25);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+  }
+}
+
+/* ─── Keyframes ──────────────────────────────────────────────────────────── */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes glowPulse {
+  0%, 100% { box-shadow: 0 0 20px rgba(163,255,0,0.15); }
+  50% { box-shadow: 0 0 40px rgba(163,255,0,0.35); }
+}
+
+/* ─── Background Noise Overlay ───────────────────────────────────────────── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  opacity: 0.025;
+  pointer-events: none;
+  z-index: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-size: 150px;
+}
