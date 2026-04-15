@@ -45,30 +45,23 @@ export function Services() {
   return (
     <section
       id="servicios"
+      className="py-20 md:py-32 px-4 relative overflow-hidden"
       style={{
-        padding: '6rem 2rem',
         background: '#080F1A',
-        position: 'relative',
-        overflow: 'hidden',
       }}
     >
       {/* Section glow */}
       <div
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[200px] md:w-[800px] md:h-[400px]"
         style={{
-          position: 'absolute',
-          top: '50%',
-          left: '50%',
-          transform: 'translate(-50%, -50%)',
-          width: '800px',
-          height: '400px',
           background: 'radial-gradient(ellipse, rgba(163,255,0,0.04) 0%, transparent 70%)',
           pointerEvents: 'none',
         }}
       />
 
-      <div style={{ maxWidth: '1200px', margin: '0 auto', position: 'relative', zIndex: 10 }}>
+      <div className="max-w-7xl mx-auto relative z-10">
         {/* Section header */}
-        <div style={{ textAlign: 'center', marginBottom: '4rem' }}>
+        <div className="text-center mb-16 md:mb-24">
           <span
             style={{
               display: 'inline-block',
@@ -113,13 +106,7 @@ export function Services() {
         </div>
 
         {/* Service cards grid */}
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))',
-            gap: '1.5rem',
-          }}
-        >
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {services.map((service) => {
             const Icon = service.icon;
             return (

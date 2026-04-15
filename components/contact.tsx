@@ -62,11 +62,9 @@ export function Contact() {
   return (
     <section
       id="contacto"
+      className="py-20 md:py-32 px-4 relative overflow-hidden"
       style={{
-        padding: '6rem 2rem',
         background: '#080F1A',
-        position: 'relative',
-        overflow: 'hidden',
       }}
     >
       {/* Ambient glow */}
@@ -83,9 +81,9 @@ export function Contact() {
         }}
       />
 
-      <div style={{ maxWidth: '1200px', margin: '0 auto', position: 'relative', zIndex: 10 }}>
+      <div className="max-w-7xl mx-auto relative z-10 w-full">
         {/* Section header */}
-        <div style={{ textAlign: 'center', marginBottom: '4rem' }}>
+        <div className="text-center mb-16 md:mb-24">
           <span
             style={{
               display: 'inline-block',
@@ -128,15 +126,7 @@ export function Contact() {
           </p>
         </div>
 
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 420px), 1fr))',
-            gap: '3rem',
-            maxWidth: '960px',
-            margin: '0 auto',
-          }}
-        >
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 max-w-5xl mx-auto w-full">
           {/* Contact Info */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
             <div>

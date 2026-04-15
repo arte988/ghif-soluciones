@@ -55,19 +55,8 @@ export function Hero() {
       />
 
       {/* ── Contenido principal (encima de la imagen) ── */}
-      <div
-        style={{
-          position: 'relative',
-          zIndex: 10,
-          maxWidth: '1200px',
-          width: '100%',
-          margin: '0 auto',
-          padding: '8rem 2rem 6rem',
-          display: 'flex',
-          flexDirection: 'column',
-          gap: '2rem',
-          alignItems: 'flex-start',
-        }}
+      <div 
+        className="relative z-10 w-full max-w-7xl mx-auto px-6 py-32 md:py-48 flex flex-col gap-6 md:gap-8 items-start"
       >
         {/* Badge */}
         <span
@@ -132,12 +121,13 @@ export function Hero() {
         </p>
 
         {/* ── BOTONES ENCIMA DE LA IMAGEN ── */}
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem', paddingTop: '0.5rem' }}>
+        <div className="flex flex-col sm:flex-row flex-wrap gap-4 pt-4 w-full sm:w-auto">
           <Link
             href="#planes"
             style={{
               display: 'inline-flex',
               alignItems: 'center',
+              justifyContent: 'center',
               gap: '0.6rem',
               background: '#A3FF00',
               color: '#080F1A',
@@ -172,6 +162,7 @@ export function Hero() {
             style={{
               display: 'inline-flex',
               alignItems: 'center',
+              justifyContent: 'center',
               gap: '0.6rem',
               background: 'rgba(255,255,255,0.08)',
               color: '#F0F4FF',

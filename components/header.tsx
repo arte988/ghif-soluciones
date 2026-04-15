@@ -37,17 +37,7 @@ export function Header() {
         boxShadow: scrolled ? '0 8px 40px rgba(0,0,0,0.4)' : 'none',
       }}
     >
-      <nav
-        style={{
-          maxWidth: '1280px',
-          margin: '0 auto',
-          padding: '0 2rem',
-          height: '72px',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-        }}
-      >
+      <nav className="max-w-7xl mx-auto px-6 h-[72px] flex items-center justify-between">
         {/* Logo */}
         <Link
           href="#"
@@ -72,14 +62,7 @@ export function Header() {
         </Link>
 
         {/* Desktop Links */}
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: '2.5rem',
-          }}
-          className="hidden md:flex"
-        >
+        <div className="hidden md:flex items-center gap-8 lg:gap-10">
           {navLinks.map((link) => (
             <Link
               key={link.href}

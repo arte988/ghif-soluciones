@@ -79,11 +79,9 @@ export function Pricing() {
   return (
     <section
       id="planes"
+      className="py-20 md:py-32 px-4 relative overflow-hidden"
       style={{
-        padding: '6rem 2rem',
         background: 'linear-gradient(180deg, #080F1A 0%, #0A1628 50%, #080F1A 100%)',
-        position: 'relative',
-        overflow: 'hidden',
       }}
     >
       {/* Background decoration */}
@@ -100,9 +98,9 @@ export function Pricing() {
         }}
       />
 
-      <div style={{ maxWidth: '1200px', margin: '0 auto', position: 'relative', zIndex: 10 }}>
+      <div className="max-w-7xl mx-auto relative z-10">
         {/* Section header */}
-        <div style={{ textAlign: 'center', marginBottom: '4rem' }}>
+        <div className="text-center mb-16 md:mb-24">
           <span
             style={{
               display: 'inline-block',
@@ -147,14 +145,7 @@ export function Pricing() {
         </div>
 
         {/* Plans grid */}
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))',
-            gap: '1.5rem',
-            alignItems: 'start',
-          }}
-        >
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-start">
           {plans.map((plan) => (
             <div
               key={plan.name}
